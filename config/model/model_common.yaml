@@ -1,0 +1,14 @@
+# Model config
+vit_backbone: 'vit_small_patch16_384'
+in_channels: 5
+patch_size: [2, 8]  # patch size = patch stride if a convolutional stem (ConvStem) is used
+patch_stride: [2, 8]
+
+# Tokenization
+reuse_pos_emb: true
+
+# Decoder
+decoder: 'up_conv'  # 'linear' or 'up_conv'
+
+# 3D refiner
+use_kpconv: true

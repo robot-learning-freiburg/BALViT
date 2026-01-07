@@ -1,0 +1,22 @@
+# BEV Adapter Configuration
+# Settings for Bird's Eye View (BEV) adapter with limited labels
+
+# Enable BEV adapter
+use_bev_adapter: true
+
+# Freeze the ViT encoder (transfer learning from pre-trained model)
+freeze_vit_encoder: true
+
+# Don't freeze the BEV branch (train it)
+freeze_bev: false
+
+# BEV adapter mode and settings
+add_proj_embed: true  # Add projection embeddings
+align_with_rv: true  # Align BEV with range view
+do_rv_augment: true  # Apply range view augmentations
+
+# Spatial module type
+spatial_module: BEVSPM
+
+# Class-aware cropping
+class_aware_crop: false

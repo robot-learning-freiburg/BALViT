@@ -1,0 +1,92 @@
+# Data config
+dataset: 'SemanticKitti'
+n_classes: 20 # 19 + 1(ignored)
+use_trainval: false # set to true if you want to train on train-val of SemanticKITTI.
+
+# Data augmentation config (optimized for BEV adapter with limited labels)
+augmentation:
+  # Point cloud flip augmentation
+  p_flipx: 0.
+  p_flipy: 0.5
+  p_flipxy: 0.5
+
+  # translation
+  p_transx: 0.
+  trans_xmin: -10
+  trans_xmax: 10
+  p_transy: 0.
+  trans_ymin: -10
+  trans_ymax: 10
+  p_transz: 0.
+  trans_zmin: -1
+  trans_zmax: 0.
+
+  # rotation
+  p_rot_roll: 0.
+  rot_rollmin: -5
+  rot_rollmax: 5
+  p_rot_pitch: 0.
+  rot_pitchmin: -5
+  rot_pitchmax: 5
+  p_rot_yaw: 0.
+  rot_yawmin: 5
+  rot_yawmax: -5
+
+  # Point cloud scale augmentation
+  p_scale: 0.5
+  scale_min: 0.9
+  scale_max: 1.1
+
+  # Instance copy augmentation
+  instance_copy: 0.5
+
+  # Range mix augmentation
+  p_rangemix: 0.
+
+  # Range view augmentation
+  p_hflip: 0.5
+  p_rscale: 0.5
+  rscale_min: 1.0
+  rscale_max: 1.75
+  p_jitter: 0.5
+
+sensor:
+  name: 'HDL64'
+  type: 'spherical'
+  scan_proj: true
+  proj_h: 64
+  proj_w: 2048
+  fov_up: 3.
+  fov_down: -25.
+  fov_left: -180
+  fov_right: 180
+  range_z_intensity: true  # Use only range, z, and intensity features (best for BEV adapter)
+  img_mean:
+    - 12.12
+    - 10.88
+    - 0.23
+    - -1.04
+    - 0.21
+  img_stds:
+    - 12.32
+    - 11.47
+    - 6.91
+    - 0.86
+    - 0.16
+
+## Dataset-dependent config
+# Optimization
+n_epochs: 500  # Default for 1% labeled data (override for other label percentages)
+warmup_epochs: 10
+dataset_skip_step: 100
+
+# Model
+image_size: [64, 384]  # random crop at train
+window_size: [64, 384] # sliding window size
+window_stride: [64, 256] # sliding window stride
+original_image_size: [64, 2048]
+D_h: 256  # hidden dimension of the stem (best performance with BEV adapter)
+skip_filters: 256  # skip connection filters (should match D_h)
+
+# BEV adapter polar grid configuration
+polar_grid_size: [480, 360, 32]  # [radial, angular, vertical] bins

@@ -1,0 +1,12 @@
+# Train config
+num_workers: 4
+has_label: true
+val_frequency: 100
+batch_size: 8
+batch_size_val: 1
+lr: 0.0004  
+train_result_frequency: 100 # printing frequency of the train results
+repeat_factor: 2
+# Debug config
+print_grad_info: true
+log_to_wandb: false

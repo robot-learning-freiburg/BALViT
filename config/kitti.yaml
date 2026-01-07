@@ -1,0 +1,13 @@
+# SemanticKITTI 1% labeled data configuration
+includes: [
+  dataset/kitti.yaml,
+  dataset/kitti_conv_stem.yaml,
+  model/model_common.yaml,
+  model/bev_adapter.yaml,
+  model/pretrain_dino.yaml,
+  training/run_lr_config.yaml
+]
+
+id: 'kitti_bev_adapter_1perc'
+wandb_tags: "skitti dino in21k 1_perc bev_adapter"
+

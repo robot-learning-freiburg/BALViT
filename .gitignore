@@ -1,0 +1,44 @@
+# Python
+.idea/
+**/__pycache__/
+.ipynb_checkpoints
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+
+# Logs
+wandb/*
+slurm_out/*
+runs/*
+debug/*
+*.log
+
+# Outputs and checkpoints
+output/*
+output_debug/*
+outputs/*
+checkpoint/*
+checkpoints/*
+*.pth
+*.pkl
+
+.Trash-*
+
+# Data directories (large)
+data/
+datasets/
+pretrained_models/*.pth
+
+# Built files
+balvit/models/vit_adapter/ops/build
+balvit/models/vit_adapter/ops/dist
+balvit/ops
+kernels/
+
+# OS
+.DS_Store
+Thumbs.db

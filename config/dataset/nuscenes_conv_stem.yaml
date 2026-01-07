@@ -1,0 +1,6 @@
+# Stem
+conv_stem: 'ConvStem'   # 'none' or 'ConvStem' or 'KLConvStem'
+stem_base_channels: 32
+
+# Tokenization
+reuse_patch_emb: false # no patch embedding as a convolutional stem (ConvStem) is used

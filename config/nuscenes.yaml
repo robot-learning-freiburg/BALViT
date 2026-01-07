@@ -1,0 +1,13 @@
+# nuScenes 1% labeled data configuration
+includes: [
+  dataset/nuscenes.yaml,
+  dataset/nuscenes_conv_stem.yaml,
+  model/model_common.yaml,
+  model/bev_adapter.yaml,
+  model/pretrain_dino.yaml,
+  training/run_lr_config.yaml
+]
+
+id: 'nuscenes_bev_adapter_1perc'
+wandb_tags: "nuscenes dino in21k 1_perc bev_adapter"
+

@@ -1,0 +1,3 @@
+# Pretrained model path
+# For BEV adapter training, use the cityscapes pretrained checkpoint
+pretrained_model: 'pretrained_models/cs.pth'

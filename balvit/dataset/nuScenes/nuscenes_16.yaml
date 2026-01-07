@@ -1,0 +1,21 @@
+# Adopted from https://github.com/PRBonn/nuscenes2kitti
+
+nuscenes_16_color_map: {  # bgr
+  0: [0, 0, 0], # noise
+  1: [50, 120, 255], # barrier
+  2: [245, 230, 100], # bicycle
+  3: [255, 0, 0], # bus
+  4: [245, 150, 100], # car
+  5: [255, 0, 0], # construction_vehicle
+  6: [150, 60, 30], # motorcycle
+  7: [30, 30, 255], # pedestrian
+  8: [0, 0, 255], # traffic cone
+  9: [255, 0, 0], # trailer
+  10: [180, 30, 80], # truck
+  11: [255, 0, 255], # driveable_surface
+  12: [75, 0, 175], # other_flat
+  13: [75, 0, 75], # sidewalk
+  14: [80, 240, 150], # terrain
+  15: [0, 200, 255], # manmade
+  16: [0, 175, 0], # vegetation
+}
